@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Энтони Старк</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <aside class="side">
+      <div class="logo">A<br><small>Старк Индастриз</small></div>
+      <nav class="menu">
+        <button class="nav-btn is-active" type="button" data-tab="top">Главная</button>
+        <button class="nav-btn" type="button" data-tab="projects">Проекты</button>
+        <button class="nav-btn" type="button" data-tab="services">Услуги</button>
+        <button class="nav-btn" type="button" data-tab="contacts">Контакты</button>
+      </nav>
+      <button class="suit-btn" type="button" onclick="toggleSuit()">Режим брони</button>
+    </aside>
+
+    <div class="main-area">
+      <main class="hero tab-pane is-active" id="top">
+        <div class="hero-text">
+          <p class="badge"><span class="dot"></span>Доступен для новых контрактов</p>
+          <h1>Привет! Меня зовут Энтони Старк, я работаю в Нью-Йорке</h1>
+          <p class="desc">Создаю веб-платформы, интерфейсы и быстрые решения для стартапов и команд.</p>
+          <button class="btn" type="button" onclick="openTab('projects')">Смотреть проекты</button>
+          <p class="stack">Стек: Figma · React · Node.js · Python · GitHub</p>
+        </div>
+        <img class="avatar" src="image%201%20(1).svg" alt="Энтони Старк">
+      </main>
+
+      <section class="sec tab-pane" id="projects">
+        <h2>Проекты</h2>
+        <div class="proj-box">
+          <div class="left">
+            <div class="card"><b>J.A.R.V.I.S.</b><p>Мониторинг серверов, автозадачи и голос-ассистент.</p><small>React · Node.js</small></div>
+            <div class="card"><b>Arc UI</b><p>Панель питания, графики нагрузки и алерты.</p><small>TypeScript · WebSockets</small></div>
+            <div class="card"><b>Tower Portal</b><p>Каталог разработок, доступы и биллинг.</p><small>Next.js · PostgreSQL</small></div>
+            <div class="card"><b>Mark Telemetry</b><p>Диагностика модулей в реальном времени.</p><small>Python · REST API</small></div>
+            <div class="card"><b>HUD Kit</b><p>Набор компонентов для тёмных интерфейсов.</p><small>Figma · CSS</small></div>
+          </div>
+          <div class="right">
+            <div class="glass"><b>Аптайм</b><span>99.9%</span><p>5 активных систем в продакшене</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec tab-pane" id="services">
+        <h2>Услуги</h2>
+        <div class="row">
+          <div class="card"><b>Сайты и лендинги</b><p>Адаптивная вёрстка, анимации и быстрая загрузка.</p><small>от 1–2 недель</small></div>
+          <div class="card"><b>Веб-приложения</b><p>Личные кабинеты, панели управления и API.</p><small>от 3 недель</small></div>
+          <div class="card"><b>UI/UX в Figma</b><p>Прототипы, дизайн-система и передача в код.</p><small>под ключ</small></div>
+          <div class="card"><b>Ревью и ускорение</b><p>Чистка кода, оптимизация запросов и SEO-база.</p><small>аудит за 2 дня</small></div>
+        </div>
+      </section>
+
+      <section class="sec tab-pane" id="contacts">
+        <h2>Контакты</h2>
+        <div class="row">
+          <div class="card"><b>Почта</b><p>stark@industry.com</p><a class="btn" href="mailto:stark@industry.com">Написать</a></div>
+          <div class="card"><b>Офис</b><p>Нью-Йорк · Башня Старка, 42 этаж</p><small>Пн–Пт, 10:00–19:00</small></div>
+          <div class="card"><b>Код</b><p>github.com/stark-industries</p><small>Открытые UI-пакеты</small></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    function openTab(id) {
+      document.querySelectorAll('.tab-pane').forEach((el) => {
+        el.classList.toggle('is-active', el.id === id);
+      });
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.tab === id);
+      });
+    }document.querySelectorAll('.nav-btn').forEach((btn) => {
+      btn.addEventListener('click', () => openTab(btn.dataset.tab));
+    });
+
+    function toggleSuit() {
+      document.body.classList.toggle('suit');
+    }
+  </script>
+</body>
+</html>
